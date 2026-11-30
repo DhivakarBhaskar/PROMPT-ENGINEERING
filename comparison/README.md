@@ -39,3 +39,8 @@ Do not assume that a product name identifies one fixed model. Providers may chan
 ## Important reporting rule
 
 Do not fill in scores or declare a “best model” before running the experiment. The comparison must reflect your own recorded outputs, not assumptions about provider quality. Preserve screenshots or copied responses as evidence.
+
+
+## Illustrative sample data
+
+See [illustrative-sample-results.md](illustrative-sample-results.md) for a worked example showing how to present a comparison table and observations. **All sample scores are simulated placeholders, not measured model results.** Do not report them as actual ChatGPT/Gemini/Claude/Perplexity test findings. Replace them with results from your own runs before drawing conclusions.
