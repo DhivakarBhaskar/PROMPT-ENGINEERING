@@ -129,6 +129,9 @@ This report also includes a dedicated section on how LLMs are built, covering da
 
 Artificial Intelligence (AI) encompasses computational systems capable of performing tasks requiring human cognition. Within AI, Machine Learning (ML) extracts statistical patterns from historical data without explicit rule programming. Deep Learning (DL) scales ML using multi-layer artificial neural networks that learn hierarchical representations from raw inputs such as text, images, and audio.
 
+![AI, Machine Learning and Deep Learning relationship](assets/ai-ml-dl.svg)
+
+
 ---
 
 ### What is Generative AI?
@@ -141,6 +144,11 @@ Generative AI sits at the frontier of deep learning. Whereas **discriminative mo
 
 > **Figure 1:** Discriminative AI — Class boundary prediction via P(y|x) compared against Generative AI — latent space sampling from learned distributions P(x) or P(x|y).
 
+**Generative AI workflow**
+
+![Generative AI workflow from prompt to output](assets/generative-ai-workflow.svg)
+
+
 ---
 
 ### Types of Generative AI Models (e.g., GANs, VAEs, Diffusion Models)
@@ -151,6 +159,9 @@ Generative AI sits at the frontier of deep learning. Whereas **discriminative mo
 | **Generative Adversarial Networks (GANs)** [2] | Two-player minimax game between a **Generator** synthesizing samples and a **Discriminator** detecting fakes. | Sharp, high-resolution photorealistic outputs and fast single-step inference. | Training instability, vanishing gradients, and *mode collapse*. Used in image synthesis and super-resolution. |
 | **Diffusion Models** [4] | Gradually corrupts data with Gaussian noise (forward process) and trains a network to iteratively denoise it (reverse process). | State-of-the-art visual fidelity, high sample diversity, and precise text conditioning. | Slow iterative sampling (20–1,000 denoising steps unless distilled). Used in text-to-image, video, and audio. |
 | **Autoregressive Transformers** [1] | Factorizes sequence probability as a product of next-token conditionals: $P(x_t \mid x_{<t})$. | Unmatched sequence coherence, predictable scaling laws, and unified multimodal tokenization. | Sequential token-by-token decoding latency and quadratic attention memory. Powers modern LLMs. |
+
+![Comparison of GAN, VAE, diffusion and Transformer model families](assets/model-families.svg)
+
 
 ---
 
@@ -172,7 +183,9 @@ $$\text{Attention}(Q, K, V) = \text{softmax}\left(\frac{QK^T}{\sqrt{d_k}}\right)
 
 > Insert a verified Transformer architecture diagram here. The previous image reference duplicated Figure 1 and has therefore been removed.
 
-> **Figure 2:** Transformer neural architecture showing input token embeddings, positional encoding, multi-head self-attention (Q, K, V), feed-forward network, and softmax next-token output.
+![Simplified Transformer architecture](assets/transformer-architecture.svg)
+
+> **Figure 2:** Simplified high-level language-model flow from input tokens through embeddings, self-attention and feed-forward processing to output scores. This is an explanatory overview, not a complete layer-by-layer Transformer schematic.
 
 #### Architectural Variants
 
@@ -191,6 +204,8 @@ Many modern LLMs are developed through a multi-stage pipeline. The amount and ty
 1. **Self-Supervised Pretraining:** Models ingest web crawls, books, academic articles, and code repositories to predict the next token, acquiring broad linguistic and factual representations.
 2. **Supervised Fine-Tuning (SFT):** Models are fine-tuned on curated instruction-response pairs to follow user prompts reliably.
 3. **Preference Alignment (RLHF / DPO):** Reinforcement Learning from Human Feedback (RLHF) [10] or Direct Preference Optimization (DPO) aligns responses with human helpfulness, honesty, and safety preferences.
+
+![Typical LLM training and development pipeline](assets/llm-training-pipeline.svg)
 
 #### Autoregressive Decoding Pseudocode
 
@@ -224,6 +239,8 @@ Under the **Chinchilla compute-optimal training** analysis, model size and train
 
 > **Figure 3:** Neural Scaling Laws showing power-law test loss reduction across compute budgets (FLOPs), Chinchilla compute-optimal scaling, and emergent reasoning abilities.
 
+![Factors involved in LLM scaling](assets/scaling-factors.svg)
+
 #### GPT-3 vs. GPT-4 vs. Frontier LLMs Comparison
 
 | Capability Dimension | GPT-3 (2020) [6] | GPT-4 (2023) | Frontier LLMs (2025–2026) |
@@ -236,6 +253,9 @@ Under the **Chinchilla compute-optimal training** analysis, model size and train
 ---
 
 ### Use Cases and Applications (Chatbots, Content Generation, etc.)
+
+![Examples of Generative AI applications](assets/genai-applications.svg)
+
 
 - **Conversational Chatbots & Enterprise RAG:** Retrieval-Augmented Generation (RAG) grounds LLM answers in verified organizational documents for customer support, legal review, and research synthesis.
 - **Content Generation & Creative Media:** Automated technical writing, multilingual localization, marketing copywriting, and diffusion-based visual/audio production.
