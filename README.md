@@ -81,7 +81,7 @@ Machine Learning (ML) is a subset of AI in which systems learn patterns from dat
 
 <p align="center"><img src="assets/ai-ml-dl.svg" alt="Nested relationship between AI, machine learning and deep learning" width="100%"></p>
 
-**Example:** An email spam filter can learn from previously labelled messages and use those patterns to classify new emails.
+**Example:** An email spam filter can learn from previously labelled messages and use those patterns to classify new emails. A rule-based AI system might flag a message because it contains a suspicious sender address, while an ML spam filter learns patterns from thousands of labelled spam and legitimate messages. A deep-learning model may learn more complex relationships between words, links and message structure.
 
 ## 2. Fundamentals of Generative AI
 
@@ -98,6 +98,8 @@ A simplified generation process is:
 5. The output is returned to the user.
 
 <p align="center"><img src="assets/genai-workflow.svg" alt="Generative AI inference workflow" width="100%"></p>
+
+**Worked example — text generation:** Prompt: `Write a two-line explanation of photosynthesis for a school student.` A language model processes the instruction and generates a short explanation, for example: `Plants use sunlight to make food from water and carbon dioxide. This process is called photosynthesis.` The wording is an illustrative sample, not a recorded model experiment.
 
 The diagram represents inference at a high level. Training is a separate earlier process in which model parameters are learned from data.
 
@@ -126,7 +128,7 @@ During training, the generator attempts to create more realistic samples while t
 
 <p align="center"><img src="assets/gan-architecture.svg" alt="GAN generator and discriminator architecture" width="100%"></p>
 
-**Example:** A GAN can be trained to generate synthetic face images. The generated faces are model outputs and do not represent real people.
+**Example:** A GAN trained on a dataset of flower photographs can generate a new flower-like image. During training, the generator creates a candidate flower image; the discriminator compares it with real training images and provides a learning signal. The generated result is synthetic and may contain visual defects.
 
 ### 3.2 Variational Autoencoders (VAEs)
 
@@ -138,7 +140,7 @@ A Variational Autoencoder learns a probabilistic latent representation of input 
 
 <p align="center"><img src="assets/vae-architecture.svg" alt="VAE encoder latent space and decoder" width="100%"></p>
 
-**Example:** A VAE trained on handwritten digits can learn a latent space from which digit-like samples can be generated.
+**Example:** Imagine a VAE trained on handwritten digits from the MNIST dataset. The encoder maps an image of the digit `3` to a latent distribution. A vector sampled from that distribution is passed to the decoder, which reconstructs a digit-like image. Nearby latent points can often decode into visually similar digits.
 
 ### 3.3 Diffusion Models
 
@@ -148,7 +150,7 @@ During training, noise is progressively added to data. The model learns to estim
 
 <p align="center"><img src="assets/diffusion-process.svg" alt="Forward noising and reverse denoising process in diffusion models" width="100%"></p>
 
-**Example:** A text-to-image diffusion system can generate an image based on a description such as “a lighthouse beside the sea at sunset.”
+**Example:** A user enters `a red bicycle parked beside a tree in a quiet street`. A text-to-image diffusion model starts from a noisy representation and progressively denoises it while conditioning on the prompt. The final image is a generated interpretation; details may differ from the exact instruction.
 
 ### 3.4 Comparison of GANs, VAEs and Diffusion Models
 
@@ -189,7 +191,7 @@ Many widely used language models generate text by predicting one token at a time
 
 <p align="center"><img src="assets/llm-next-token.svg" alt="Autoregressive LLM next-token generation workflow" width="100%"></p>
 
-**Illustrative example:** Given “The sun rises in the …”, a model may assign a high probability to “east”. This is an example of next-token prediction, not a guaranteed output.
+**Worked example:** Suppose the prompt is `The capital of France is`. The model calculates scores for possible next tokens. A token corresponding to ` Paris` may receive a high score. After selecting it, the model can continue generating further tokens. Token boundaries do not always match complete words, so the actual tokenization can differ from this simplified sentence example. This is an illustration, not a measured probability from a specific model.
 
 ## 5. Transformer Architecture
 
@@ -205,6 +207,8 @@ The Transformer architecture was introduced in the 2017 paper *Attention Is All 
 6. **Output layer:** Converts the final representation into scores for possible output tokens in a language model.
 
 <p align="center"><img src="assets/transformer-architecture.svg" alt="Simplified decoder-style Transformer block" width="100%"></p>
+
+**Simple self-attention example:** In the sentence `The animal did not cross the road because it was tired`, the word `it` needs context to understand its reference. Self-attention allows the representation of `it` to use information from other words in the sentence. Attention weights are learned and computed from the input; this example explains the intuition rather than showing actual numerical weights.
 
 The diagram shows a simplified decoder-style block. The original Transformer encoder–decoder architecture and encoder-only models use different attention arrangements.
 
@@ -240,6 +244,8 @@ Training allows a model to learn patterns by adjusting its parameters according 
 - **Data diversity:** A broad range of suitable examples can improve coverage of language and tasks.
 - **Compute resources:** Training large neural networks requires substantial processing hardware and energy.
 - **Evaluation data:** Separate evaluation sets help estimate model performance beyond its training examples.
+
+**Example — next-token pre-training:** Consider the training text `Birds can fly`. The model receives a token sequence and is trained to predict the next token from the preceding context. Across a very large collection of examples, its parameters are adjusted to reduce prediction error. Later instruction fine-tuning may use pairs such as an instruction (`Explain gravity simply`) and a suitable response.
 
 The exact process differs between model developers. Not every model uses the same datasets, training objective or post-training method.
 
@@ -299,6 +305,8 @@ With an appropriate training strategy, scaling can improve performance on some l
 
 ### 9.3 Important principle
 
+**Example — choosing a model for a task:** A small model may be sufficient to classify support tickets into `billing`, `technical` or `account` categories. A much larger model may be more capable at summarizing long technical documents, but can cost more and respond more slowly. The appropriate choice should be tested on representative tasks and evaluated for quality, latency and cost.
+
 A larger model is not automatically the best model for every task. Efficient architecture, suitable data, careful evaluation and responsible deployment are also important.
 
 ## 10. Future Trends in Generative AI
@@ -308,6 +316,8 @@ A larger model is not automatically the best model for every task. Efficient arc
 3. **Smaller efficient models:** Models optimized for lower cost, latency and local deployment.
 4. **Retrieval-augmented generation:** Systems that retrieve relevant external information to ground generated responses.
 5. **Responsible AI:** Better evaluation, transparency, privacy protection and safeguards.
+
+**Practical example — Retrieval-Augmented Generation (RAG):** A college chatbot may first search an approved collection of college regulations for the attendance policy. It then gives the retrieved text to an LLM and asks it to answer the student's question using that source. RAG can make an answer more grounded in the supplied documents, but retrieval can still miss relevant information and the generated answer must be checked.
 
 These are active areas of development; their capabilities and adoption will continue to evolve.
 
