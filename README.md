@@ -338,13 +338,13 @@ Provider-specific architecture, parameter counts and context limits can change a
 | **Step 4** | Content Development | Authored clear definitions, real-world analogies, mathematical formulations, and three visual diagrams. |
 | **Step 5** | Visual & Technical Enhancement | Added comparative tables (Generative Model Families, Encoder vs. Decoder Variants, GPT-3 vs. GPT-4/Frontier) and autoregressive decoding pseudocode. |
 | **Step 6** | Review & Edit | Verified technical accuracy, cross-referenced citations, and checked structural flow. |
-| **Step 7** | Finalize & Export | Formatted as a multi-page publication-ready PDF report. |
+| **Step 7** | Finalize & Export | Markdown report source is maintained in this repository. A PDF export is provided separately only after the PDF file has been generated and verified. |
 
 ---
 
 ## Output
 
-A structured, multi-page PDF technical report covering all four experimental exercises on Generative AI fundamentals, Transformer and LLM architectures, real-world applications, and neural scaling laws, complete with comparative tables, decoding pseudocode, and an illustrative example.
+The primary report is maintained as Markdown in this repository. A PDF copy should be treated as available only when a generated PDF file is attached or committed. The cross-model comparison remains pending until at least two AI tools have been tested with the identical prompts. The illustrative sample data in `comparison/illustrative-sample-results.md` is simulated and must not be presented as measured results.
 
 **Output Example (Figure 1):** Discriminative AI (predicting class probability $P(y \mid x)$ for existing inputs) vs. Generative AI (sampling novel realistic data from learned distributions $P(x)$ or $P(x \mid y)$).
 
@@ -359,7 +359,7 @@ Given the input prompt `"Explain attention in one sentence:"`, the tokenizer enc
 
 ## Result
 
-The comprehensive report on the **Fundamentals of Generative AI and Large Language Models (LLMs)** has been successfully developed, formatted with all requested sections and visual figures, and exported to PDF.
+The comprehensive Markdown report on the **Fundamentals of Generative AI and Large Language Models (LLMs)** has been prepared with the requested subject areas, figures, technical explanations, and references. The five standardized prompts and comparison resources are also prepared. However, the cross-model experiment is not yet complete: no actual multi-provider outputs, measured response times, or experimental screenshots are included. Sample scores are explicitly illustrative only.
 
 ---
 
@@ -372,4 +372,4 @@ The comprehensive report on the **Fundamentals of Generative AI and Large Langua
 
 The five standardized prompts and model-comparison templates have been added to this repository. The cross-model experiment itself is **pending** until identical prompts are submitted to at least two AI tools and the resulting answers are evaluated. The comparison scores, response times, screenshots and final observations must reflect those actual runs.
 
-**Note on report export:** This repository contains the Markdown report source. A PDF should be described as generated only after a PDF file has actually been exported and added to the repository.
+**Note on report export:** This repository contains the Markdown report source. Do not claim a PDF is included unless the PDF file is present and verified.
