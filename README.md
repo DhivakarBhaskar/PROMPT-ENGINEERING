@@ -89,7 +89,7 @@ Develop a comprehensive report for the following exercises:
 
 ## 2.2 Abstract / Executive Summary
 
-Generative Artificial Intelligence (GenAI) marks a fundamental shift from analytical systems that classify existing inputs to probabilistic models capable of synthesizing novel text, source code, images, audio, and structured scientific data. Driven by the parallelizable Transformer architecture and self-supervised pretraining over trillion-token corpora, Large Language Models (LLMs) have demonstrated general-purpose reasoning, translation, and software synthesis. Empirical neural scaling laws confirm predictable power-law reductions in test loss as parameters, dataset tokens, and compute scale — unlocking emergent capabilities such as chain-of-thought reasoning and few-shot in-context learning.
+Generative Artificial Intelligence (GenAI) refers to models that learn patterns from data and use them to generate new content, including text, code, images, audio, and other outputs. Many modern Large Language Models (LLMs) use Transformer architectures and are pretrained on large text and code datasets. They can support tasks such as summarization, translation, coding, and some forms of reasoning, although performance varies and outputs require evaluation. Empirical scaling-law studies have found power-law relationships between model loss and factors such as parameter count, training data, and compute under particular experimental conditions; these trends do not guarantee specific capabilities.
 
 ---
 
@@ -117,7 +117,7 @@ Generative Artificial Intelligence (GenAI) marks a fundamental shift from analyt
 
 ## 2.4 Introduction
 
-Modern artificial intelligence has evolved from narrow, rule-based and discriminative pattern classifiers into general-purpose generative systems capable of creating human-like text, functional software, and photorealistic media. This report systematically examines the theoretical foundations, neural architectures, training methodologies, practical applications, and scaling dynamics that power contemporary Generative AI and Large Language Models.
+Artificial intelligence includes systems that perform tasks such as pattern recognition, prediction, language processing, and content generation. Generative AI models learn statistical structure from training data and use it to create new outputs. This report examines the foundations, major model families, Transformer and LLM architectures, common training stages, applications, scaling research, and limitations of contemporary Generative AI.
 
 ---
 
@@ -156,7 +156,7 @@ Generative AI sits at the frontier of deep learning. Whereas **discriminative mo
 
 ### Introduction to Large Language Models (LLMs)
 
-**Large Language Models (LLMs)** are deep neural networks — typically comprising billions to trillions of parameters — trained on vast text and code corpora to model language probability distributions. By predicting the next subword token in a sequence, LLMs acquire broad world knowledge, syntactic fluency, translation capability, and multi-step reasoning skills.
+**Large Language Models (LLMs)** are neural networks trained on large text and/or code datasets to model sequences of tokens. Many widely used LLMs contain billions of parameters, although model sizes and training details vary and are not always disclosed. Autoregressive LLMs generate text by predicting a next token from the preceding context. This training can produce fluent language and useful capabilities, but does not ensure factual accuracy or reliable reasoning.
 
 ---
 
@@ -170,7 +170,7 @@ $$\text{Attention}(Q, K, V) = \text{softmax}\left(\frac{QK^T}{\sqrt{d_k}}\right)
 
 **Figure 2: Transformer Neural Architecture**
 
-![Transformer Neural Architecture](https://github.com/user-attachments/assets/5abd05d4-30d8-473a-9bf8-699afc88e254)
+> Insert a verified Transformer architecture diagram here. The previous image reference duplicated Figure 1 and has therefore been removed.
 
 > **Figure 2:** Transformer neural architecture showing input token embeddings, positional encoding, multi-head self-attention (Q, K, V), feed-forward network, and softmax next-token output.
 
@@ -186,7 +186,7 @@ $$\text{Attention}(Q, K, V) = \text{softmax}\left(\frac{QK^T}{\sqrt{d_k}}\right)
 
 ### Training Process and Data Requirements
 
-Modern LLMs are developed through a **three-stage pipeline** requiring trillions of curated, deduplicated tokens and large-scale GPU/TPU clusters:
+Many modern LLMs are developed through a multi-stage pipeline. The amount and type of training data, compute infrastructure, and exact training stages vary by model:
 
 1. **Self-Supervised Pretraining:** Models ingest web crawls, books, academic articles, and code repositories to predict the next token, acquiring broad linguistic and factual representations.
 2. **Supervised Fine-Tuning (SFT):** Models are fine-tuned on curated instruction-response pairs to follow user prompts reliably.
@@ -263,7 +263,7 @@ Key emerging directions include:
 
 ## 2.6 Conclusion
 
-Generative AI and Large Language Models unify probabilistic sequence modeling, self-supervised representation learning, and parallel Transformer architectures. Scaling parameters, high-quality tokens, and preference alignment has transformed next-token predictors into versatile reasoning engines, while responsible deployment requires continuous mitigation of hallucinations, bias, and security risks.
+Generative AI and Large Language Models use learned statistical patterns to generate content and assist with a wide range of tasks. Transformer architectures and large-scale training have contributed to major improvements in language modeling. However, scaling does not guarantee correctness or dependable reasoning. Responsible development and deployment require evaluation, data governance, and safeguards against hallucinations, bias, privacy risks, and security threats.
 
 ---
 
@@ -334,10 +334,10 @@ Provider-specific architecture, parameter counts and context limits can change a
 
 | Step | Action | Details |
 |:---|:---|:---|
-| **Step 3** | Research & Data Collection | Gathered primary literature from NeurIPS, ICLR, NAACL, and arXiv (Vaswani et al., Goodfellow et al., Kaplan et al., Hoffmann et al.) and cited all sources. |
-| **Step 4** | Content Development | Authored clear definitions, real-world analogies, mathematical formulations, and three visual diagrams. |
+| **Step 3** | Research & Data Collection | The report lists foundational research papers and references. Each citation should be checked against the original publication before final academic submission. |
+| **Step 4** | Content Development | Drafted explanations, examples, mathematical notation, and report sections covering the five requested topics. |
 | **Step 5** | Visual & Technical Enhancement | Added comparative tables (Generative Model Families, Encoder vs. Decoder Variants, GPT-3 vs. GPT-4/Frontier) and autoregressive decoding pseudocode. |
-| **Step 6** | Review & Edit | Verified technical accuracy, cross-referenced citations, and checked structural flow. |
+| **Step 6** | Review & Edit | A preliminary consistency pass has been made. Independent technical review, citation verification, and proofreading should be completed before submission. |
 | **Step 7** | Finalize & Export | Markdown report source is maintained in this repository. A PDF export is provided separately only after the PDF file has been generated and verified. |
 
 ---
@@ -346,9 +346,7 @@ Provider-specific architecture, parameter counts and context limits can change a
 
 The primary report is maintained as Markdown in this repository. A PDF copy should be treated as available only when a generated PDF file is attached or committed. The cross-model comparison remains pending until at least two AI tools have been tested with the identical prompts. The illustrative sample data in `comparison/illustrative-sample-results.md` is simulated and must not be presented as measured results.
 
-**Output Example (Figure 1):** Discriminative AI (predicting class probability $P(y \mid x)$ for existing inputs) vs. Generative AI (sampling novel realistic data from learned distributions $P(x)$ or $P(x \mid y)$).
-
-![Output Example](https://github.com/user-attachments/assets/5abd05d4-30d8-473a-9bf8-699afc88e254)
+**Output Example:** The report source includes explanatory tables, formulas, pseudocode, and a scaling-law figure. Figure 1 is shown in the Generative AI section above; the duplicated image reference has been removed.
 
 **Worked LLM Generation Example:**
 Given the input prompt `"Explain attention in one sentence:"`, the tokenizer encodes the text into subword IDs, self-attention weighs contextual relationships across tokens, and autoregressive decoding samples the output:
