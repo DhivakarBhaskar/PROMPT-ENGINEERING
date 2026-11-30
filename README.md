@@ -12,6 +12,7 @@ Develop a comprehensive report for the following exercises:
 2. Focusing on Generative AI architectures. (like transformers).
 3. Generative AI applications.
 4. Generative AI impact of scaling in LLMs.
+5. Explain what Large Language Models (LLMs) are and how they are built.
 
 ---
 
@@ -122,6 +123,8 @@ Modern artificial intelligence has evolved from narrow, rule-based and discrimin
 
 ## 2.5 Main Body Sections
 
+This report also includes a dedicated section on how LLMs are built, covering data preparation, tokenization, pretraining, fine-tuning, evaluation and deployment.
+
 ### Introduction to AI and Machine Learning
 
 Artificial Intelligence (AI) encompasses computational systems capable of performing tasks requiring human cognition. Within AI, Machine Learning (ML) extracts statistical patterns from historical data without explicit rule programming. Deep Learning (DL) scales ML using multi-layer artificial neural networks that learn hierarchical representations from raw inputs such as text, images, and audio.
@@ -213,7 +216,7 @@ Empirical research by Kaplan et al. (2020) [7] and Hoffmann et al. (2022) [8] es
 
 $$L(N, D) \propto C^{-\alpha}$$
 
-Under **Chinchilla compute-optimal scaling**, parameters and tokens scale in equal proportions (~20 tokens per parameter), unlocking **emergent abilities** [9] such as few-shot in-context learning and chain-of-thought reasoning.
+Under the **Chinchilla compute-optimal training** analysis, model size and training-token count should be balanced for a fixed compute budget; the often-quoted approximate token-to-parameter ratio is a result for that study's setting, not a universal rule. Scaling can improve measured performance, but does not guarantee specific capabilities. Claims about emergent abilities and reasoning remain an active research topic and should be interpreted carefully.
 
 **Figure 3: Neural Scaling Laws for Large Language Models**
 
@@ -225,10 +228,10 @@ Under **Chinchilla compute-optimal scaling**, parameters and tokens scale in equ
 
 | Capability Dimension | GPT-3 (2020) [6] | GPT-4 (2023) | Frontier LLMs (2025–2026) |
 |:---|:---|:---|:---|
-| **Architecture** | Dense Decoder-Only Transformer | Sparse Mixture-of-Experts (MoE) | Native Multimodal MoE with Test-Time Compute |
-| **Parameter Scale** | 175 Billion parameters | Multi-expert sparse routing | Sparse MoE + compressed KV-cache routing |
-| **Context Window** | 2,048 tokens | 8,192 – 32,768 tokens | 128K – 2M+ tokens |
-| **Modalities** | Text-only | Text and Vision input | Unified Text, Vision, Audio, Video & Code Execution |
+| **Architecture** | Dense decoder-only Transformer | Not fully disclosed; avoid assuming one design | Varies by provider and model; often not fully disclosed |
+| **Parameter Scale** | 175 billion parameters (published) | Not publicly confirmed in full | Varies; many providers do not disclose exact counts |
+| **Context Window** | 2,048 tokens for the original GPT-3 models | Varies by model/version | Varies by model/version |
+| **Modalities** | Text | Depends on model/version | Depends on model/version |
 
 ---
 
@@ -279,6 +282,54 @@ Generative AI and Large Language Models unify probabilistic sequence modeling, s
 
 ---
 
+## 2.8 What Is an LLM and How Is It Built?
+
+A Large Language Model (LLM) is a neural network trained to model sequences of tokens. Many modern LLMs use a Transformer architecture and are trained initially with a next-token prediction objective. A typical development workflow includes:
+
+1. **Data preparation:** collect permitted and relevant text/code data; filter, clean and deduplicate it, while considering privacy, licensing and provenance.
+2. **Tokenization:** convert text into token IDs that the model can process.
+3. **Model setup:** map tokens to embeddings and process them through neural network layers.
+4. **Pretraining:** train the model to predict tokens, adjusting parameters through backpropagation and optimization.
+5. **Instruction tuning:** fine-tune on examples so the model follows instructions more effectively.
+6. **Preference alignment:** optionally use approaches such as RLHF or DPO to shape responses according to preference data.
+7. **Evaluation and safety testing:** test quality, factuality, robustness, bias and safety.
+8. **Deployment and inference:** serve the model so it can process prompts and generate responses.
+
+Not every LLM uses the same pipeline, and commercial model details may be undisclosed. This section describes a common high-level workflow, not the proprietary recipe of any specific provider.
+
+---
+
+## 2.9 Experimental Prompt Set and Cross-Model Comparison
+
+The repository now includes five reusable prompts in the [`prompts/`](prompts/) folder:
+
+1. [Prompt 1 — Fundamentals of Generative AI](prompts/prompt-01-foundations.md)
+2. [Prompt 2 — Generative AI Architectures](prompts/prompt-02-architectures.md)
+3. [Prompt 3 — Generative AI Applications](prompts/prompt-03-applications.md)
+4. [Prompt 4 — Impact of Scaling in LLMs](prompts/prompt-04-scaling-llms.md)
+5. [Prompt 5 — What Is an LLM and How Is It Built?](prompts/prompt-05-how-llms-are-built.md)
+
+### Experimental procedure
+
+Use the exact same prompt text for each selected AI tool. The assignment requires at least two tools; the comparison templates include ChatGPT, Gemini, Claude and Perplexity so that more tools can be tested if available. Record the exact model/version, date, settings, whether web search was enabled and response time. Verify important claims against reliable sources before scoring.
+
+Evaluate each response on:
+
+- Accuracy
+- Creativity
+- Hallucination / factual reliability
+- Reasoning
+- Speed
+- Engineering usefulness
+
+The [comparison guide](comparison/README.md), [evaluation rubric](comparison/evaluation-rubric.md) and [results template](comparison/results-template.md) provide the procedure and blank tables. Scores and observations must be entered only after the actual tests are completed. No model is pre-ranked in this report.
+
+### Research accuracy note
+
+Provider-specific architecture, parameter counts and context limits can change and may not be fully disclosed. Do not infer undisclosed details. Scaling laws describe empirical trends under particular training conditions; they do not guarantee that every larger model will be better on every task or that a particular capability will automatically emerge.
+
+---
+
 ## Steps 3–7 Execution Summary
 
 | Step | Action | Details |
@@ -313,3 +364,12 @@ The comprehensive report on the **Fundamentals of Generative AI and Large Langua
 ---
 
 *Report compiled from primary literature: NeurIPS · ICLR · NAACL · arXiv · TMLR*
+
+
+---
+
+## Experimental Completion Status
+
+The five standardized prompts and model-comparison templates have been added to this repository. The cross-model experiment itself is **pending** until identical prompts are submitted to at least two AI tools and the resulting answers are evaluated. The comparison scores, response times, screenshots and final observations must reflect those actual runs.
+
+**Note on report export:** This repository contains the Markdown report source. A PDF should be described as generated only after a PDF file has actually been exported and added to the repository.
