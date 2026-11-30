@@ -1,8 +1,6 @@
 # Generative AI and Large Language Models (LLMs)
 
-<p align="center">
-  <img src="assets/cover.svg" alt="Generative AI and Large Language Models report cover" width="100%">
-</p>
+![Generative AI and Large Language Models report cover](https://raw.githubusercontent.com/DhivakarBhaskar/PROMPT-ENGINEERING/main/assets/cover.svg)
 
 <p align="center">
   <strong>Comprehensive Laboratory Report</strong><br>
@@ -79,7 +77,7 @@ Artificial Intelligence (AI) is the broad field of creating computer systems tha
 
 Machine Learning (ML) is a subset of AI in which systems learn patterns from data. Deep Learning (DL) is a subset of ML that uses neural networks with multiple layers to learn complex representations.
 
-<p align="center"><img src="assets/ai-ml-dl.svg" alt="Nested relationship between AI, machine learning and deep learning" width="100%"></p>
+![Nested relationship between AI, machine learning and deep learning](https://raw.githubusercontent.com/DhivakarBhaskar/PROMPT-ENGINEERING/main/assets/ai-ml-dl.svg)
 
 **Example:** An email spam filter can learn from previously labelled messages and use those patterns to classify new emails. A rule-based AI system might flag a message because it contains a suspicious sender address, while an ML spam filter learns patterns from thousands of labelled spam and legitimate messages. A deep-learning model may learn more complex relationships between words, links and message structure.
 
@@ -97,7 +95,7 @@ A simplified generation process is:
 4. A decoding or generation procedure produces an output.
 5. The output is returned to the user.
 
-<p align="center"><img src="assets/genai-workflow.svg" alt="Generative AI inference workflow" width="100%"></p>
+![Generative AI inference workflow](https://raw.githubusercontent.com/DhivakarBhaskar/PROMPT-ENGINEERING/main/assets/genai-workflow.svg)
 
 **Worked example — text generation:** Prompt: `Write a two-line explanation of photosynthesis for a school student.` A language model processes the instruction and generates a short explanation, for example: `Plants use sunlight to make food from water and carbon dioxide. This process is called photosynthesis.` The wording is an illustrative sample, not a recorded model experiment.
 
@@ -126,7 +124,7 @@ A GAN contains two neural networks trained in competition:
 
 During training, the generator attempts to create more realistic samples while the discriminator attempts to distinguish generated samples from real ones. Their competing objectives drive learning.
 
-<p align="center"><img src="assets/gan-architecture.svg" alt="GAN generator and discriminator architecture" width="100%"></p>
+![GAN generator and discriminator architecture](https://raw.githubusercontent.com/DhivakarBhaskar/PROMPT-ENGINEERING/main/assets/gan-architecture.svg)
 
 **Example:** A GAN trained on a dataset of flower photographs can generate a new flower-like image. During training, the generator creates a candidate flower image; the discriminator compares it with real training images and provides a learning signal. The generated result is synthetic and may contain visual defects.
 
@@ -138,7 +136,7 @@ A Variational Autoencoder learns a probabilistic latent representation of input 
 - **Latent sampling:** A latent vector is sampled using the learned distribution.
 - **Decoder:** Uses the sampled vector to reconstruct the input or generate a new sample.
 
-<p align="center"><img src="assets/vae-architecture.svg" alt="VAE encoder latent space and decoder" width="100%"></p>
+![VAE encoder latent space and decoder](https://raw.githubusercontent.com/DhivakarBhaskar/PROMPT-ENGINEERING/main/assets/vae-architecture.svg)
 
 **Example:** Imagine a VAE trained on handwritten digits from the MNIST dataset. The encoder maps an image of the digit `3` to a latent distribution. A vector sampled from that distribution is passed to the decoder, which reconstructs a digit-like image. Nearby latent points can often decode into visually similar digits.
 
@@ -148,7 +146,7 @@ Diffusion models learn to generate data by reversing a gradual noising process.
 
 During training, noise is progressively added to data. The model learns to estimate or remove the noise at different steps. During generation, the model starts with noise and repeatedly denoises it to produce a sample.
 
-<p align="center"><img src="assets/diffusion-process.svg" alt="Forward noising and reverse denoising process in diffusion models" width="100%"></p>
+![Forward noising and reverse denoising process in diffusion models](https://raw.githubusercontent.com/DhivakarBhaskar/PROMPT-ENGINEERING/main/assets/diffusion-process.svg)
 
 **Example:** A user enters `a red bicycle parked beside a tree in a quiet street`. A text-to-image diffusion model starts from a noisy representation and progressively denoises it while conditioning on the prompt. The final image is a generated interpretation; details may differ from the exact instruction.
 
@@ -189,7 +187,7 @@ LLMs can perform tasks such as:
 
 Many widely used language models generate text by predicting one token at a time. The model processes the current context, calculates scores for possible next tokens, selects a token according to its decoding strategy, and repeats.
 
-<p align="center"><img src="assets/llm-next-token.svg" alt="Autoregressive LLM next-token generation workflow" width="100%"></p>
+![Autoregressive LLM next-token generation workflow](https://raw.githubusercontent.com/DhivakarBhaskar/PROMPT-ENGINEERING/main/assets/llm-next-token.svg)
 
 **Worked example:** Suppose the prompt is `The capital of France is`. The model calculates scores for possible next tokens. A token corresponding to ` Paris` may receive a high score. After selecting it, the model can continue generating further tokens. Token boundaries do not always match complete words, so the actual tokenization can differ from this simplified sentence example. This is an illustration, not a measured probability from a specific model.
 
@@ -206,7 +204,7 @@ The Transformer architecture was introduced in the 2017 paper *Attention Is All 
 5. **Residual connections and normalization:** Help information and gradients flow through deep networks.
 6. **Output layer:** Converts the final representation into scores for possible output tokens in a language model.
 
-<p align="center"><img src="assets/transformer-architecture.svg" alt="Simplified decoder-style Transformer block" width="100%"></p>
+![Simplified decoder-style Transformer block](https://raw.githubusercontent.com/DhivakarBhaskar/PROMPT-ENGINEERING/main/assets/transformer-architecture.svg)
 
 **Simple self-attention example:** In the sentence `The animal did not cross the road because it was tired`, the word `it` needs context to understand its reference. Self-attention allows the representation of `it` to use information from other words in the sentence. Attention weights are learned and computed from the input; this example explains the intuition rather than showing actual numerical weights.
 
@@ -236,7 +234,7 @@ Training allows a model to learn patterns by adjusting its parameters according 
 6. **Evaluation:** Assess quality, robustness, safety and task performance.
 7. **Deployment and monitoring:** Serve the model and monitor its behavior over time.
 
-<p align="center"><img src="assets/llm-training.svg" alt="Typical LLM training and evaluation pipeline" width="100%"></p>
+![Typical LLM training and evaluation pipeline](https://raw.githubusercontent.com/DhivakarBhaskar/PROMPT-ENGINEERING/main/assets/llm-training.svg)
 
 ### 6.1 Data and compute requirements
 
@@ -253,7 +251,7 @@ The exact process differs between model developers. Not every model uses the sam
 
 Generative AI is used in many domains. It can assist people with drafting, summarization, content creation and information processing.
 
-<p align="center"><img src="assets/applications.svg" alt="Generative AI application areas" width="100%"></p>
+![Generative AI application areas](https://raw.githubusercontent.com/DhivakarBhaskar/PROMPT-ENGINEERING/main/assets/applications.svg)
 
 | Domain | Example application | Important consideration |
 |---|---|---|
@@ -297,7 +295,7 @@ Scaling refers to changing model size, training data and computational resources
 - **Training data:** Quantity, quality, diversity and relevance of examples.
 - **Compute:** Processing hardware and total computational budget used during training.
 
-<p align="center"><img src="assets/scaling.svg" alt="Model size, data and compute as dimensions of LLM scaling" width="100%"></p>
+![Model size, data and compute as dimensions of LLM scaling](https://raw.githubusercontent.com/DhivakarBhaskar/PROMPT-ENGINEERING/main/assets/scaling.svg)
 
 ### 9.2 Potential effects
 
