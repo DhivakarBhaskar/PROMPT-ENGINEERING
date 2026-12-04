@@ -342,6 +342,30 @@ Generative AI has applications in education, software, healthcare, creative work
 
 ---
 
+## 13. Prompt Engineering Experiment
+
+The assignment also requires standardized prompts and a comparison of AI tools. The five prompts are saved separately so that the same instructions can be copied into each tool without changing the wording.
+
+| Question | Prompt file | Topic |
+|---|---|---|
+| 1 | [Prompt 01](prompts/prompt-01-generative-ai-foundations.md) | Foundations of Generative AI |
+| 2 | [Prompt 02](prompts/prompt-02-generative-ai-architectures.md) | GANs, VAEs, Diffusion Models and Transformers |
+| 3 | [Prompt 03](prompts/prompt-03-architecture-and-applications.md) | Architecture and real-world applications |
+| 4 | [Prompt 04](prompts/prompt-04-scaling-in-llms.md) | Impact of scaling in LLMs |
+| 5 | [Prompt 05](prompts/prompt-05-how-llms-are-built.md) | How LLMs are built |
+
+### AI tools selected
+
+The comparison covers ChatGPT, Google Gemini, Claude and Perplexity. The same five prompts should be submitted to each tool. Record the exact model/version, test date, search setting, complete response and response time.
+
+### Evaluation criteria
+
+Responses are evaluated using a common 1–5 rubric for **Accuracy, Creativity, Hallucination Control, Reasoning and Speed**. The detailed procedure, scoring definitions, run log and summary table are available in [Model Comparison and Evaluation](evaluation/model-comparison.md).
+
+**Experimental integrity:** The prompt set and evaluation framework are prepared in this repository. Numerical scores and a final winner must be based on actual runs and verified responses; they are not fabricated or inferred from brand names.
+
+---
+
 ## Result
 
 A structured report on the fundamentals of Generative AI and Large Language Models was prepared. It covers foundational concepts, major architectures, LLM training and generation, applications, limitations, scaling and future trends, supported by original explanatory diagrams.
